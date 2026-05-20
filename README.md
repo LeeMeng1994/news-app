@@ -1,36 +1,40 @@
-# 新闻聚合应用
+# NewsApp - 新闻聚合
 
-uni-app 开发的新闻阅读应用，支持分类浏览、收藏、搜索。
+基于 uni-app 开发的新闻聚合阅读应用，汇聚热点资讯，一站式阅读体验。
 
-## 功能
-- 新闻分类：综合、科技、财经、体育、娱乐、健康、科学
-- 下拉刷新、上拉加载更多
-- 收藏功能（本地存储）
-- 搜索 + 历史记录
-- 新闻详情 WebView 浏览
+## 功能特点
 
-## 使用真实 API
-当前使用模拟数据，接入真实新闻 API 步骤：
+- 📰 **多源聚合** - 整合多个新闻源，内容全面
+- 🔍 **智能搜索** - 关键词搜索感兴趣的新闻
+- ❤️ **收藏功能** - 收藏喜欢的文章，随时回看
+- 📑 **分类浏览** - 国内、国际、科技、体育、娱乐等分类
+- 🌙 **简洁界面** - 清晰易读的阅读体验
 
-1. 注册 [NewsAPI](https://newsapi.org) 获取免费 API Key
-2. 修改 `pages/index/index.vue` 中的 `API_KEY`
-3. 替换 `fetchNews` 方法中的模拟数据为真实 API 调用：
+## 技术栈
 
-```javascript
-const res = await uni.request({
-  url: `${API_BASE}/top-headlines`,
-  data: {
-    category: this.currentCategory,
-    page: this.page,
-    pageSize: this.pageSize,
-    apiKey: API_KEY
-  }
-})
-this.newsList = isRefresh ? res.data.articles : [...this.newsList, ...res.data.articles]
+- uni-app
+- Vue 2
+- 聚合数据 API
+
+## 使用说明
+
+1. HBuilderX 导入项目
+2. 配置 API Key（如需使用特定数据源）
+3. 运行到对应平台
+
+## 项目结构
+
+```
+news-app/
+├── pages/
+│   ├── index/       # 新闻列表页
+│   ├── detail/      # 新闻详情页
+│   ├── search/      # 搜索页
+│   └── favorites/   # 收藏页
+├── static/          # 静态资源
+└── manifest.json    # 应用配置
 ```
 
-## 运行
-用 HBuilderX 打开项目，选择运行到浏览器或模拟器。
+## 开源协议
 
-## 打包 APK
-HBuilderX → 发行 → 原生 App-云打包 → 选择 Android → 打包。
+MIT License
